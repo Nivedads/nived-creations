@@ -53,8 +53,8 @@ document.addEventListener('keydown',e=>{if(!modal.open&&['ArrowLeft','ArrowRight
 let current=0;
 function show(j){current=(j+6)%6;select(current);let [name,type,img,id,desc]=films[current],url='https://drive.google.com/file/d/'+id;
 document.querySelector('#counter').textContent='NIVED CREATIONS / 0'+(current+1)+' of 06';
-stage.innerHTML=(current===4?'<video playsinline controls autoplay></video>':'<iframe title="'+name+'" allowfullscreen allow="autoplay; fullscreen" src="'+url+'/preview"></iframe>')+'<section><small>'+type+' / Video edit</small><h2>'+name+'</h2><p>'+desc+'</p><a target="_blank" rel="noopener" href="'+url+'/view">Open in Drive ↗</a><button id=next>Next film →</button></section>';
-if(current===4)stage.querySelector('video').src='cognetz.mp4';
+stage.innerHTML='<video playsinline controls autoplay preload="auto" aria-label="'+name+'"></video>'+'<section><small>'+type+' / Video edit</small><h2>'+name+'</h2><p>'+desc+'</p><a target="_blank" rel="noopener" href="'+url+'/view">Original on Drive ↗</a><button id=next>Next film →</button></section>';
+stage.querySelector('video').src=['dmax','fly-wagon','creodesignz','ciap','cognetz','alsoor-clinic'][current]+'.mp4';
 document.querySelector('#next').onclick=()=>show(current+1);if(!modal.open)modal.showModal()}
 modal.onclose=()=>stage.replaceChildren();modal.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)}
 </script></html>
